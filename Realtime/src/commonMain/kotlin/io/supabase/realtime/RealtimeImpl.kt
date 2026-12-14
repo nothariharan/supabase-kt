@@ -107,7 +107,7 @@ import kotlin.time.Duration
         }
         if (status.value == Realtime.Status.CONNECTED) return
         _status.value = Realtime.Status.CONNECTING
-        try {
+        runCatching {
             _websocket.store(websocketFactory.create(websocketUrl))
             heartbeatRef.store(NO_HEARTBEAT)
             _status.value = Realtime.Status.CONNECTED
@@ -118,8 +118,7 @@ import kotlin.time.Duration
                 rejoinChannels()
                 isReconnecting.store(false)
             }
-        } catch(e: Exception) {
-            currentCoroutineContext().ensureActive()
+        }.onFailure { e ->
             logger.w(e) { """
                 Error while trying to connect to realtime websocket. Trying again in ${config.reconnectDelay}
                 URL: $websocketUrl
