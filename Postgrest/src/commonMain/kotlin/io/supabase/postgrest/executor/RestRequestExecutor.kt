@@ -20,8 +20,8 @@ internal data object RestRequestExecutor : RequestExecutor {
     private const val HTTP_SERVICE_UNAVAILABLE = 503
     private const val HTTP_UNKNOWN_ERROR = 520
     private val RETRYABLE_STATUS_CODES = setOf(HTTP_SERVICE_UNAVAILABLE, HTTP_UNKNOWN_ERROR)
-    private const val MAX_RETRY_DELAY_MS = 30_000L
-    private const val BASE_DELAY_MS = 1000L
+    private const val MAX_RETRY_DELAY_SECONDS = 30L
+    private const val BASE_DELAY_SECONDS = 1L
     private const val BACKOFF_MULTIPLIER = 2.0
     private const val RETRY_COUNT_HEADER = "x-retry-count"
 
@@ -68,8 +68,8 @@ internal data object RestRequestExecutor : RequestExecutor {
     }
 
     private fun getRetryDelay(attempt: Int): Duration {
-        val exponentialDelay = BASE_DELAY_MS * BACKOFF_MULTIPLIER.pow(attempt).toLong()
-        return minOf(exponentialDelay, MAX_RETRY_DELAY_MS).milliseconds
+        val exponentialDelay = BASE_DELAY_SECONDS * BACKOFF_MULTIPLIER.pow(attempt).toLong()
+        return minOf(exponentialDelay, MAX_RETRY_DELAY_SECONDS).milliseconds
     }
 
 }
