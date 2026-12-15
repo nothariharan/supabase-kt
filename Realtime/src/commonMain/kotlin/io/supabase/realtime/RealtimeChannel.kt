@@ -12,7 +12,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlin.reflect.KClass
 
 /**
- * Represents a realtime channel
+ * Represents a realtime channel. Obtain one with `Realtime.channel` and call `subscribe` to join the channel.
  */
 interface RealtimeChannel {
 
